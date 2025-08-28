@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Test Online</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gradient-to-br from-indigo-500 via-purple-500 to-indigo-600 min-h-screen">
+  <div class="max-w-5xl mx-auto py-10 px-4">
+    <div id="landing" class="bg-white/90 rounded-2xl p-8 shadow-lg">
+      <h1 class="text-3xl font-bold text-center mb-2">🎯 Test Online</h1>
+      <p class="text-center text-gray-600 mb-6">TWK • TIU • TKP — 110 Soal — 110 Menit</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="space-y-3">
+          <div class="flex justify-between"><span>Jumlah Soal</span><strong>110 Soal</strong></div>
+          <div class="flex justify-between"><span>Waktu</span><strong>110 Menit</strong></div>
+          <div class="flex justify-between"><span>Materi</span><strong>TWK (30), TIU (30), TKP (45)</strong></div>
+          <div class="flex justify-between"><span>Sistem Penilaian</span><strong>TWK & TIU: 0/1, TKP: 1-5</strong></div>
+          <div class="flex justify-between"><span>Perhatian</span><strong>Tidak dapat kembali setelah submit</strong></div>
+        </div>
+        <div>
+          <input id="nameInput" class="w-full p-3 border rounded-md" placeholder="Masukkan nama lengkap Anda" />
+          <input id="emailInput" class="w-full p-3 border rounded-md mt-3" placeholder="Masukkan email (opsional)" />
+          <button id="startBtn" class="mt-6 w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-full font-bold text-lg">MULAI TEST</button>
+        </div>
+      </div>
+      
+      <!-- Test Structure Information -->
+      <div class="mt-6 bg-blue-50 rounded-lg p-4">
+        <h3 class="font-bold mb-3 text-blue-800">Struktur Test:</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="bg-white rounded p-3">
+            <h4 class="font-semibold text-green-700">TWK (Soal 1-30)</h4>
+            <p class="text-gray-600">Tes Wawasan Kebangsaan</p>
+            <p class="text-xs mt-1">Benar = 1 poin, Salah = 0 poin</p>
+          </div>
+          <div class="bg-white rounded p-3">
+            <h4 class="font-semibold text-purple-700">TIU (Soal 31-6O)</h4>
+            <p class="text-gray-600">Tes Intelegensi Umum</p>
+            <p class="text-xs mt-1">Benar = 1 poin, Salah = 0 poin</p>
+          </div>
+          <div class="bg-white rounded p-3">
+            <h4 class="font-semibold text-blue-700">TKP (Soal 61-105)</h4>
+            <p class="text-gray-600">Tes Karakteristik Pribadi</p>
+            <p class="text-xs mt-1">Nilai pilihan: 1, 2, 3, 4, atau 5 poin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="app" class="hidden mt-8">
+      <div class="bg-white/95 rounded-2xl shadow-lg p-6">
+        <!-- header -->
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-2xl font-semibold">Test Online</h2>
+            <div class="text-sm text-gray-500">Peserta: <span id="participantName"></span></div>
+          </div>
+          <div class="text-center">
+            <div class="inline-block bg-red-500 text-white rounded-xl px-4 py-2 font-bold" id="timer">110:00</div>
+            <div class="text-sm text-gray-500 mt-1">Sisa waktu</div>
+          </div>
+        </div>
+
+        <!-- navigation bullets -->
+        <div class="mb-6">
+          <div class="bg-gray-50 p-4 rounded-md">
+            <div class="flex items-center justify-between mb-3">
+              <div class="text-sm text-gray-600">Soal <span id="currentIndex">1</span> dari <span id="total">105</span></div>
+              <div class="text-sm text-gray-600"><span id="answeredCount">0</span> Dijawab</div>
+            </div>
+            <div id="navGrid" class="grid grid-cols-10 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- question card -->
+        <div id="questionCard" class="bg-white rounded-lg p-6 shadow-inner mb-6">
+          <!-- dynamic content -->
+        </div>
+
+        <!-- controls -->
+        <div class="flex justify-between gap-4">
+          <button id="prevBtn" class="px-6 py-3 rounded-full bg-gray-300 hover:bg-gray-400">← SEBELUMNYA</button>
+          <div class="flex gap-3">
+            <button id="saveBtn" class="px-6 py-3 rounded-full bg-yellow-400 hover:bg-yellow-500">SIMPAN</button>
+            <button id="submitBtn" class="px-6 py-3 rounded-full bg-green-500 hover:bg-green-600 text-white">KIRIM JAWABAN</button>
+            <button id="nextBtn" class="px-6 py-3 rounded-full bg-blue-500 hover:bg-blue-600 text-white">SELANJUTNYA →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Admin Dashboard - Test Online CAT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .tab-active { background: #2563eb; color: white; }
+    .progress-bar { background: linear-gradient(90deg, #10b981 var(--progress), #e5e7eb var(--progress)); }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+  <div class="max-w-7xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-6">Admin Dashboard - Test Online CAT</h1>
+    
+    <!-- Tabs -->
+    <div class="mb-6">
+      <div class="flex space-x-2">
+        <button id="tabActive" class="tab-active px-4 py-2 rounded-lg font-medium">Peserta Aktif</button>
+        <button id="tabResults" class="px-4 py-2 rounded-lg font-medium bg-white hover:bg-gray-50">Hasil Test</button>
+        <button id="tabStats" class="px-4 py-2 rounded-lg font-medium bg-white hover:bg-gray-50">Statistik</button>
+      </div>
+    </div>
+    
+    <!-- Active Sessions Tab -->
+    <div id="activeSessionsTab" class="tab-content">
+      <div class="bg-white rounded-lg shadow p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-semibold">Peserta Sedang Mengerjakan</h2>
+          <button onclick="refreshData()" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+            🔄 Refresh
+          </button>
+        </div>
+        <div id="activeSessionsList" class="space-y-4">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+    </div>
+    
+    <!-- Results Tab -->
+    <div id="resultsTab" class="tab-content hidden">
+      <div class="bg-white rounded-lg shadow p-6">
+        <h2 class="text-xl font-semibold mb-4">Hasil Test yang Sudah Selesai</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full table-auto">
+            <thead>
+              <tr class="border-b">
+                <th class="text-left p-3">Nama</th>
+                <th class="text-left p-3">Email</th>
+                <th class="text-left p-3">Waktu Submit</th>
+                <th class="text-left p-3">TKP</th>
+                <th class="text-left p-3">TWK</th>
+                <th class="text-left p-3">TIU</th>
+                <th class="text-left p-3">Total</th>
+                <th class="text-left p-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody">
+              <!-- Dynamic content -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Statistics Tab -->
+    <div id="statsTab" class="tab-content hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="text-lg font-semibold mb-2">Total Peserta</h3>
+          <p class="text-3xl font-bold text-blue-600" id="totalParticipants">0</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="text-lg font-semibold mb-2">Sedang Aktif</h3>
+          <p class="text-3xl font-bold text-green-600" id="activeCount">0</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="text-lg font-semibold mb-2">Rata-rata Skor</h3>
+          <p class="text-3xl font-bold text-purple-600" id="avgScore">0</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="text-lg font-semibold mb-2">Tingkat Kelulusan</h3>
+          <p class="text-3xl font-bold text-orange-600" id="passRate">0%</p>
+        </div>
+      </div>
+      
+      <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="text-lg font-semibold mb-4">Distribusi Skor</h3>
+        <div id="scoreDistribution" class="space-y-3">
+          <!-- Score distribution chart will go here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 max-w-2xl w-full m-4 max-h-96 overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-semibold">Detail Jawaban</h3>
+        <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+      </div>
+      <div id="modalContent">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeSessionsData = [];
+    let resultsData = [];
+    
+    // Tab switching
+    document.getElementById('tabActive').addEventListener('click', () => switchTab('active'));
+    document.getElementById('tabResults').addEventListener('click', () => switchTab('results'));
+    document.getElementById('tabStats').addEventListener('click', () => switchTab('stats'));
+    
+    function switchTab(tab) {
+      // Hide all tabs
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+      document.querySelectorAll('button[id^="tab"]').forEach(b => {
+        b.classList.remove('tab-active');
+        b.classList.add('bg-white', 'hover:bg-gray-50');
+      });
+      
+      // Show selected tab
+      if (tab === 'active') {
+        document.getElementById('activeSessionsTab').classList.remove('hidden');
+        document.getElementById('tabActive').classList.add('tab-active');
+        document.getElementById('tabActive').classList.remove('bg-white', 'hover:bg-gray-50');
+      } else if (tab === 'results') {
+        document.getElementById('resultsTab').classList.remove('hidden');
+        document.getElementById('tabResults').classList.add('tab-active');
+        document.getElementById('tabResults').classList.remove('bg-white', 'hover:bg-gray-50');
+      } else if (tab === 'stats') {
+        document.getElementById('statsTab').classList.remove('hidden');
+        document.getElementById('tabStats').classList.add('tab-active');
+        document.getElementById('tabStats').classList.remove('bg-white', 'hover:bg-gray-50');
+        renderStats();
+      }
+    }
+    
+    async function refreshData() {
+      try {
+        // Fetch active sessions
+        const activeSessions = await fetch('/api/active-sessions').then(r => r.json());
+        activeSessionsData = activeSessions;
+        renderActiveSessions();
+        
+        // Fetch results
+        const results = await fetch('/api/results').then(r => r.json());
+        resultsData = results;
+        renderResults();
+        
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      }
+    }
+    
+    function renderActiveSessions() {
+      const container = document.getElementById('activeSessionsList');
+      
+      if (activeSessionsData.length === 0) {
+        container.innerHTML = '<p class="text-gray-500 text-center py-8">Tidak ada peserta yang sedang mengerjakan test</p>';
+        return;
+      }
+      
+      container.innerHTML = activeSessionsData.map(session => {
+        const startTime = new Date(session.startTime);
+        const lastActivity = new Date(session.lastActivity);
+        const duration = Math.floor((Date.now() - startTime.getTime()) / 1000 / 60); // minutes
+        const progress = session.progress || 0;
+        const answeredCount = session.answeredCount || 0;
+        
+        return `
+          <div class="border rounded-lg p-4">
+            <div class="flex justify-between items-start mb-3">
+              <div>
+                <h3 class="font-semibold text-lg">${session.name}</h3>
+                <p class="text-gray-600 text-sm">${session.email || 'Email tidak diisi'}</p>
+              </div>
+              <div class="text-right text-sm text-gray-500">
+                <p>Dimulai: ${startTime.toLocaleTimeString()}</p>
+                <p>Durasi: ${duration} menit</p>
+              </div>
+            </div>
+            
+            <div class="mb-3">
+              <div class="flex justify-between text-sm mb-1">
+                <span>Progress: ${answeredCount}/110 soal</span>
+                <span>${Math.round(progress)}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2">
+                <div class="bg-blue-600 h-2 rounded-full transition-all duration-300" style="width: ${progress}%"></div>
+              </div>
+            </div>
+            
+            <div class="flex justify-between items-center text-xs text-gray-500">
+              <span>Aktivitas terakhir: ${lastActivity.toLocaleTimeString()}</span>
+              <span class="px-2 py-1 bg-green-100 text-green-800 rounded-full">Aktif</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function renderResults() {
+      const tbody = document.getElementById('resultsTableBody');
+      
+      if (resultsData.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="8" class="text-center py-8 text-gray-500">Belum ada hasil test</td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = resultsData.map(result => {
+        const scores = result.scoreResult?.scores || { TKP: 0, TWK: 0, TIU: 0, total: 0 };
+        const submitTime = new Date(result.submittedAt).toLocaleString();
+        
+        return `
+          <tr class="border-b hover:bg-gray-50">
+            <td class="p-3 font-medium">${result.participant.name}</td>
+            <td class="p-3">${result.participant.email || '-'}</td>
+            <td class="p-3">${submitTime}</td>
+            <td class="p-3 text-center">${scores.TKP}</td>
+            <td class="p-3 text-center">${scores.TWK}</td>
+            <td class="p-3 text-center">${scores.TIU}</td>
+            <td class="p-3 text-center font-bold">${scores.total}</td>
+            <td class="p-3">
+              <button onclick="showDetail('${result.participant.name}')" class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm">
+                Detail
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+    
+    function renderStats() {
+      const totalParticipants = resultsData.length;
+      const activeCount = activeSessionsData.length;
+      
+      document.getElementById('totalParticipants').textContent = totalParticipants;
+      document.getElementById('activeCount').textContent = activeCount;
+      
+      if (totalParticipants > 0) {
+        const avgScore = Math.round(
+          resultsData.reduce((sum, r) => sum + (r.scoreResult?.scores?.total || 0), 0) / totalParticipants
+        );
+        document.getElementById('avgScore').textContent = avgScore;
+        
+        // Assuming passing score is 300 (adjust as needed)
+        const passCount = resultsData.filter(r => (r.scoreResult?.scores?.total || 0) >= 300).length;
+        const passRate = Math.round((passCount / totalParticipants) * 100);
+        document.getElementById('passRate').textContent = passRate + '%';
+      }
+    }
+    
+    function showDetail(participantName) {
+      const result = resultsData.find(r => r.participant.name === participantName);
+      if (!result) return;
+      
+      const modal = document.getElementById('detailModal');
+      const content = document.getElementById('modalContent');
+      
+      const scores = result.scoreResult?.scores || {};
+      const details = result.scoreResult?.details || {};
+      
+      content.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <h4 class="font-semibold mb-2">Informasi Peserta</h4>
+            <p><strong>Nama:</strong> ${result.participant.name}</p>
+            <p><strong>Email:</strong> ${result.participant.email || 'Tidak diisi'}</p>
+            <p><strong>Waktu Submit:</strong> ${new Date(result.submittedAt).toLocaleString()}</p>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold mb-2">Hasil Skor</h4>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="bg-blue-50 p-3 rounded">
+                <p class="font-medium">TKP: ${scores.TKP || 0}</p>
+                <p class="text-sm text-gray-600">${details.TKP?.correct || 0}/${details.TKP?.total || 0} dijawab</p>
+              </div>
+              <div class="bg-green-50 p-3 rounded">
+                <p class="font-medium">TWK: ${scores.TWK || 0}</p>
+                <p class="text-sm text-gray-600">${details.TWK?.correct || 0}/${details.TWK?.total || 0} benar</p>
+              </div>
+              <div class="bg-purple-50 p-3 rounded">
+                <p class="font-medium">TIU: ${scores.TIU || 0}</p>
+                <p class="text-sm text-gray-600">${details.TIU?.correct || 0}/${details.TIU?.total || 0} benar</p>
+              </div>
+              <div class="bg-orange-50 p-3 rounded">
+                <p class="font-medium">Total: ${scores.total || 0}</p>
+                <p class="text-sm text-gray-600">Skor keseluruhan</p>
+              </div>
+            </div>
+          </div>
+          
+          <div>
+            <h4 class="font-semibold mb-2">Statistik Jawaban</h4>
+            <p class="text-sm">Total soal dijawab: ${Object.keys(result.answers || {}).length}/110</p>
+          </div>
+        </div>
+      `;
+      
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    
+    // Auto refresh every 30 seconds for active sessions
+    setInterval(() => {
+      if (!document.getElementById('activeSessionsTab').classList.contains('hidden')) {
+        refreshData();
+      }
+    }, 30000);
+    
+    // Initial load
+    refreshData();
+  </script>
+</body>
+</html>

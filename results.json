@@ -1,0 +1,682 @@
+[
+  {
+    "participant": {
+      "name": "erick",
+      "email": "erick@gmail.com"
+    },
+    "answers": {
+      "q2": 0,
+      "q79": 1
+    },
+    "submittedAt": "2025-08-27T18:03:57.744Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 5,
+        "TWK": 0,
+        "TIU": 5,
+        "total": 10
+      },
+      "details": {
+        "TKP": {
+          "correct": 1,
+          "total": 35
+        },
+        "TWK": {
+          "correct": 0,
+          "total": 35
+        },
+        "TIU": {
+          "correct": 1,
+          "total": 40
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "nana",
+      "email": "nana1234@gmail.com"
+    },
+    "answers": {
+      "q1": 0,
+      "q2": 1,
+      "q85": 1,
+      "q46": 1
+    },
+    "submittedAt": "2025-08-27T18:06:40.161Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 8,
+        "TWK": 5,
+        "TIU": 5,
+        "total": 18
+      },
+      "details": {
+        "TKP": {
+          "correct": 2,
+          "total": 35
+        },
+        "TWK": {
+          "correct": 1,
+          "total": 35
+        },
+        "TIU": {
+          "correct": 1,
+          "total": 40
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "nana",
+      "email": "nana12345678@gmail.com"
+    },
+    "answers": {
+      "q1": 0
+    },
+    "submittedAt": "2025-08-27T18:11:02.728Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 4,
+        "TWK": 0,
+        "TIU": 0,
+        "total": 4
+      },
+      "details": {
+        "TKP": {
+          "correct": 1,
+          "total": 35
+        },
+        "TWK": {
+          "correct": 0,
+          "total": 35
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 40
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "ati",
+      "email": "ati1234@gmail.com"
+    },
+    "answers": {
+      "q1": 3,
+      "q2": 1,
+      "q3": 2,
+      "q4": 1,
+      "q5": 1,
+      "q6": 2,
+      "q7": 3,
+      "q8": 1,
+      "q9": 2,
+      "q10": 4,
+      "q11": 1,
+      "q12": 4,
+      "q13": 2,
+      "q14": 0,
+      "q15": 2,
+      "q16": 3,
+      "q17": 4,
+      "q18": 2,
+      "q19": 1,
+      "q20": 0,
+      "q21": 4,
+      "q22": 0,
+      "q23": 3,
+      "q24": 0,
+      "q25": 1,
+      "q26": 1,
+      "q27": 2,
+      "q28": 4,
+      "q29": 0,
+      "q30": 1
+    },
+    "submittedAt": "2025-08-28T03:44:36.405Z",
+    "scoreResult": {
+      "scores": {
+        "TWK": 0,
+        "TIU": 0,
+        "TKP": 0,
+        "total": 0
+      },
+      "details": {
+        "TWK": {
+          "correct": 0,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        },
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "ati",
+      "email": "ati12345@gmail.com"
+    },
+    "answers": {
+      "q1": 3,
+      "q2": 1,
+      "q3": 2
+    },
+    "submittedAt": "2025-08-28T03:46:55.738Z",
+    "scoreResult": {
+      "scores": {
+        "TWK": 0,
+        "TIU": 0,
+        "TKP": 0,
+        "total": 0
+      },
+      "details": {
+        "TWK": {
+          "correct": 0,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        },
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "uiss",
+      "email": "iis1234@gmail.com"
+    },
+    "answers": {
+      "q1": 3,
+      "q2": 1
+    },
+    "submittedAt": "2025-08-28T04:00:01.300Z",
+    "scoreResult": {
+      "scores": {
+        "TWK": 0,
+        "TIU": 0,
+        "TKP": 0,
+        "total": 0
+      },
+      "details": {
+        "TWK": {
+          "correct": 0,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        },
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "uiss",
+      "email": "iis1234rpw@gmail.com"
+    },
+    "answers": {
+      "q1": 3
+    },
+    "submittedAt": "2025-08-28T04:02:02.598Z",
+    "scoreResult": {
+      "scores": {
+        "TWK": 0,
+        "TIU": 0,
+        "TKP": 0,
+        "total": 0
+      },
+      "details": {
+        "TWK": {
+          "correct": 0,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        },
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "uiss",
+      "email": "iis1234rewpw@gmail.com"
+    },
+    "answers": {
+      "q1": 3
+    },
+    "submittedAt": "2025-08-28T04:16:10.246Z",
+    "scoreResult": {
+      "scores": {
+        "TWK": 0,
+        "TIU": 0,
+        "TKP": 0,
+        "total": 0
+      },
+      "details": {
+        "TWK": {
+          "correct": 0,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        },
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "k;arle",
+      "email": ""
+    },
+    "answers": {
+      "q1": 0
+    },
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 5,
+        "TIU": 0,
+        "total": 5
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 1,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "erick",
+      "email": ""
+    },
+    "answers": {
+      "q1": 3,
+      "q2": 1
+    },
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 10,
+        "TIU": 0,
+        "total": 10
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 2,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "k;arle",
+      "email": ""
+    },
+    "answers": {
+      "q1": 1
+    },
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 5,
+        "TIU": 0,
+        "total": 5
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 1,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "k;arle",
+      "email": ""
+    },
+    "answers": {
+      "q1": 4,
+      "q2": 1
+    },
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 5,
+        "TIU": 0,
+        "total": 5
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 1,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "k;arle",
+      "email": ""
+    },
+    "answers": {
+      "q1": 0
+    },
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 0,
+        "TIU": 0,
+        "total": 0
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 0,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "k;arle",
+      "email": ""
+    },
+    "answers": {
+      "q1": 3
+    },
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 5,
+        "TIU": 0,
+        "total": 5
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 1,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "erick",
+      "email": "erick1234567890@gmail.com"
+    },
+    "answers": {
+      "q1": 3
+    },
+    "submittedAt": "2025-08-28T04:32:00.870Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 5,
+        "TIU": 0,
+        "total": 5
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 1,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "rick",
+      "email": "rick12345@gmsilcom"
+    },
+    "answers": {
+      "q1": 3
+    },
+    "submittedAt": "2025-08-28T04:34:12.535Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 0,
+        "TIU": 0,
+        "total": 0
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 0,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "rick",
+      "email": "rick123456@gmail.com"
+    },
+    "answers": {
+      "q1": 3
+    },
+    "submittedAt": "2025-08-28T04:34:45.592Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 1,
+        "TIU": 0,
+        "total": 1
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 0
+        },
+        "TWK": {
+          "correct": 1,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 0
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "IWPT",
+      "email": "rick@gmail.com"
+    },
+    "answers": {
+      "q60": 1,
+      "q15": 2,
+      "q1": 3,
+      "q2": 0,
+      "q27": 2
+    },
+    "submittedAt": "2025-08-28T07:15:21.032Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 0,
+        "TWK": 2,
+        "TIU": 0,
+        "total": 2
+      },
+      "details": {
+        "TKP": {
+          "correct": 0,
+          "total": 50
+        },
+        "TWK": {
+          "correct": 2,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 30
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "maghfirah",
+      "email": "maghfirah123@gmail.com"
+    },
+    "answers": {
+      "q1": 3,
+      "q37": 3,
+      "q110": 2
+    },
+    "submittedAt": "2025-08-28T07:16:59.924Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 5,
+        "TWK": 0,
+        "TIU": 1,
+        "total": 6
+      },
+      "details": {
+        "TKP": {
+          "correct": 1,
+          "total": 50
+        },
+        "TWK": {
+          "correct": 0,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 1,
+          "total": 30
+        }
+      }
+    }
+  },
+  {
+    "participant": {
+      "name": "aul",
+      "email": "aul12345@gmail.com"
+    },
+    "answers": {
+      "q1": 3,
+      "q37": 3,
+      "q110": 2
+    },
+    "submittedAt": "2025-08-28T07:18:36.748Z",
+    "scoreResult": {
+      "scores": {
+        "TKP": 3,
+        "TWK": 1,
+        "TIU": 0,
+        "total": 4
+      },
+      "details": {
+        "TKP": {
+          "correct": 1,
+          "total": 50
+        },
+        "TWK": {
+          "correct": 1,
+          "total": 30
+        },
+        "TIU": {
+          "correct": 0,
+          "total": 30
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Hasil Test - CAT BKN</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-500 via-purple-500 to-indigo-600 min-h-screen">
+  <div class="max-w-4xl mx-auto py-10 px-4">
+    
+    <!-- Input Form -->
+    <div id="inputForm" class="bg-white/90 rounded-2xl p-8 shadow-lg mb-8">
+      <h1 class="text-3xl font-bold text-center mb-6">Lihat Hasil Test CAT BKN</h1>
+      <p class="text-center text-gray-600 mb-6">Masukkan nama dan email (jika diisi saat test) untuk melihat hasil Anda</p>
+      
+      <div class="max-w-md mx-auto space-y-4">
+        <input id="nameInput" class="w-full p-3 border rounded-md" placeholder="Nama lengkap yang digunakan saat test" />
+        <input id="emailInput" class="w-full p-3 border rounded-md" placeholder="Email (opsional, jika diisi saat test)" />
+        <button id="checkResultBtn" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-full font-bold text-lg">
+          LIHAT HASIL
+        </button>
+      </div>
+    </div>
+    
+    <!-- Result Display -->
+    <div id="resultDisplay" class="hidden">
+      <div class="bg-white/95 rounded-2xl shadow-lg p-8">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+          <h1 class="text-3xl font-bold text-gray-800 mb-2">Hasil Test CAT BKN</h1>
+          <div id="participantInfo" class="text-gray-600">
+            <!-- Participant info will be inserted here -->
+          </div>
+        </div>
+        
+        <!-- Score Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div class="bg-blue-50 rounded-xl p-6 text-center border-l-4 border-blue-500">
+            <h3 class="text-lg font-semibold text-blue-800 mb-2">TKP</h3>
+            <p class="text-3xl font-bold text-blue-600" id="tkpScore">0</p>
+            <p class="text-sm text-blue-600 mt-1" id="tkpDetail">0/35 soal</p>
+          </div>
+          
+          <div class="bg-green-50 rounded-xl p-6 text-center border-l-4 border-green-500">
+            <h3 class="text-lg font-semibold text-green-800 mb-2">TWK</h3>
+            <p class="text-3xl font-bold text-green-600" id="twkScore">0</p>
+            <p class="text-sm text-green-600 mt-1" id="twkDetail">0/35 benar</p>
+          </div>
+          
+          <div class="bg-purple-50 rounded-xl p-6 text-center border-l-4 border-purple-500">
+            <h3 class="text-lg font-semibold text-purple-800 mb-2">TIU</h3>
+            <p class="text-3xl font-bold text-purple-600" id="tiuScore">0</p>
+            <p class="text-sm text-purple-600 mt-1" id="tiuDetail">0/40 benar</p>
+          </div>
+          
+          <div class="bg-orange-50 rounded-xl p-6 text-center border-l-4 border-orange-500">
+            <h3 class="text-lg font-semibold text-orange-800 mb-2">TOTAL</h3>
+            <p class="text-4xl font-bold text-orange-600" id="totalScore">0</p>
+            <p class="text-sm text-orange-600 mt-1">Skor keseluruhan</p>
+          </div>
+        </div>
+        
+        <!-- Performance Analysis -->
+        <div class="bg-gray-50 rounded-xl p-6 mb-8">
+          <h3 class="text-xl font-semibold mb-4">Analisis Performa</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <div class="text-center">
+              <div class="text-2xl font-bold mb-2" id="completionRate">0%</div>
+              <p class="text-gray-600">Tingkat Penyelesaian</p>
+              <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                <div class="bg-blue-600 h-2 rounded-full transition-all duration-300" id="completionBar" style="width: 0%"></div>
+              </div>
+            </div>
+            
+            <div class="text-center">
+              <div class="text-2xl font-bold mb-2" id="accuracy">0%</div>
+              <p class="text-gray-600">Tingkat Akurasi</p>
+              <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                <div class="bg-green-600 h-2 rounded-full transition-all duration-300" id="accuracyBar" style="width: 0%"></div>
+              </div>
+            </div>
+            
+            <div class="text-center">
+              <div class="text-2xl font-bold mb-2" id="ranking">-</div>
+              <p class="text-gray-600">Peringkat</p>
+              <p class="text-sm text-gray-500 mt-1" id="rankingDetail">dari total peserta</p>
+            </div>
+            
+          </div>
+        </div>
+        
+        <!-- Detailed Breakdown -->
+        <div class="bg-white rounded-xl p-6 shadow-inner mb-8">
+          <h3 class="text-xl font-semibold mb-4">Rincian Hasil</h3>
+          
+          <div class="space-y-4">
+            <div class="border rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-medium">Tes Karakteristik Pribadi (TKP)</h4>
+                <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">35 Soal</span>
+              </div>
+              <div class="flex justify-between text-sm text-gray-600 mb-2">
+                <span>Skor yang diperoleh</span>
+                <span id="tkpScoreDetail">0 poin</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-blue-600 h-3 rounded-full transition-all duration-500" id="tkpBar" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">TKP menilai integritas, semangat berprestasi, kreativitas, orientasi pelayanan, dan kemampuan bekerja dalam tim</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-medium">Tes Wawasan Kebangsaan (TWK)</h4>
+                <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">35 Soal</span>
+              </div>
+              <div class="flex justify-between text-sm text-gray-600 mb-2">
+                <span>Jawaban benar</span>
+                <span id="twkCorrect">0 dari 35</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-green-600 h-3 rounded-full transition-all duration-500" id="twkBar" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">TWK mengukur pengetahuan dan kemampuan mengimplementasikan nilai-nilai Pancasila, UUD 1945, dan wawasan kebangsaan</p>
+            </div>
+            
+            <div class="border rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-medium">Tes Intelegensi Umum (TIU)</h4>
+                <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">40 Soal</span>
+              </div>
+              <div class="flex justify-between text-sm text-gray-600 mb-2">
+                <span>Jawaban benar</span>
+                <span id="tiuCorrect">0 dari 40</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-3">
+                <div class="bg-purple-600 h-3 rounded-full transition-all duration-500" id="tiuBar" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-gray-500 mt-2">TIU mengukur kemampuan verbal, numerik, logika, dan analisis dalam menyelesaikan masalah</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recommendations -->
+        <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 mb-8">
+          <h3 class="text-xl font-semibold mb-4">Rekomendasi</h3>
+          <div id="recommendations" class="space-y-3">
+            <!-- Recommendations will be generated based on score -->
+          </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="text-center space-y-4">
+          <div class="text-sm text-gray-600" id="submitTime">
+            <!-- Submit time will be shown here -->
+          </div>
+          
+          <div class="flex justify-center gap-4">
+            <button onclick="printResult()" class="px-6 py-3 bg-green-500 hover:bg-green-600 text-white rounded-full font-medium">
+              🖨️ Cetak Hasil
+            </button>
+            <button onclick="showAnother()" class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-medium">
+              👤 Lihat Hasil Lain
+            </button>
+            <button onclick="goToTest()" class="px-6 py-3 bg-gray-500 hover:bg-gray-600 text-white rounded-full font-medium">
+              🏠 Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+    
+    <!-- No Result Found -->
+    <div id="noResult" class="hidden bg-white/90 rounded-2xl p-8 shadow-lg text-center">
+      <div class="text-6xl mb-4">😔</div>
+      <h2 class="text-2xl font-bold mb-4">Hasil Tidak Ditemukan</h2>
+      <p class="text-gray-600 mb-6">Hasil test dengan nama dan email yang Anda masukkan tidak ditemukan. Pastikan Anda telah menyelesaikan test dan data yang dimasukkan benar.</p>
+      <button onclick="showAnother()" class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-medium">
+        Coba Lagi
+      </button>
+    </div>
+    
+  </div>
+
+  <script>
+    document.getElementById('checkResultBtn').addEventListener('click', checkResult);
+    
+    async function checkResult() {
+      const name = document.getElementById('nameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      
+      if (!name) {
+        alert('Silakan masukkan nama lengkap Anda.');
+        return;
+      }
+      
+      // Show loading
+      const btn = document.getElementById('checkResultBtn');
+      const originalText = btn.textContent;
+      btn.textContent = 'Mencari...';
+      btn.disabled = true;
+      
+      try {
+        const response = await fetch('/get-score', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email })
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+          displayResult(result);
+        } else {
+          showNoResult();
+        }
+        
+      } catch (error) {
+        alert('Terjadi kesalahan saat mengambil hasil. Periksa koneksi internet Anda.');
+        console.error('Error:', error);
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    }
+    
+    function displayResult(result) {
+      const scores = result.scoreResult.scores;
+      const details = result.scoreResult.details;
+      
+      // Hide input form, show result
+      document.getElementById('inputForm').classList.add('hidden');
+      document.getElementById('noResult').classList.add('hidden');
+      document.getElementById('resultDisplay').classList.remove('hidden');
+      
+      // Participant info
+      document.getElementById('participantInfo').innerHTML = `
+        <p><strong>${result.participant.name}</strong></p>
+        <p>${result.participant.email || 'Email tidak diisi'}</p>
+      `;
+      
+      // Scores
+      document.getElementById('tkpScore').textContent = scores.TKP || 0;
+      document.getElementById('twkScore').textContent = scores.TWK || 0;
+      document.getElementById('tiuScore').textContent = scores.TIU || 0;
+      document.getElementById('totalScore').textContent = scores.total || 0;
+      
+      // Details
+      document.getElementById('tkpDetail').textContent = `${details.TKP?.correct || 0}/${details.TKP?.total || 0} soal`;
+      document.getElementById('twkDetail').textContent = `${details.TWK?.correct || 0}/${details.TWK?.total || 0} benar`;
+      document.getElementById('tiuDetail').textContent = `${details.TIU?.correct || 0}/${details.TIU?.total || 0} benar`;
+      
+      // Submit time
+      document.getElementById('submitTime').textContent = `Diselesaikan pada: ${new Date(result.submittedAt).toLocaleString()}`;
+      
+      // Calculate performance metrics
+      calculatePerformance(details, scores);
+      
+      // Generate recommendations
+      generateRecommendations(scores, details);
+      
+      // Animate progress bars
+      setTimeout(() => {
+        animateProgressBars(scores, details);
+      }, 500);
+    }
+    
+    function calculatePerformance(details, scores) {
+      const totalQuestions = (details.TKP?.total || 0) + (details.TWK?.total || 0) + (details.TIU?.total || 0);
+      const totalAnswered = (details.TKP?.correct || 0) + (details.TWK?.correct || 0) + (details.TIU?.correct || 0);
+      
+      const completionRate = totalQuestions > 0 ? Math.round((totalAnswered / totalQuestions) * 100) : 0;
+      const maxPossibleScore = 550; // Adjust based on your scoring system
+      const accuracy = Math.round((scores.total / maxPossibleScore) * 100);
+      
+      document.getElementById('completionRate').textContent = completionRate + '%';
+      document.getElementById('accuracy').textContent = accuracy + '%';
+      document.getElementById('completionBar').style.width = completionRate + '%';
+      document.getElementById('accuracyBar').style.width = accuracy + '%';
+      
+      // Simple ranking calculation (this would be more complex with actual data)
+      document.getElementById('ranking').textContent = '- ';
+      document.getElementById('rankingDetail').textContent = 'Ranking tidak tersedia';
+    }
+    
+    function animateProgressBars(scores, details) {
+      // TKP bar (out of max possible TKP score)
+      const tkpPercent = Math.min((scores.TKP / 175) * 100, 100); // Assuming max 35*5 = 175
+      document.getElementById('tkpBar').style.width = tkpPercent + '%';
+      document.getElementById('tkpScoreDetail').textContent = `${scores.TKP} poin`;
+      
+      // TWK bar
+      const twkPercent = details.TWK?.total > 0 ? (details.TWK.correct / details.TWK.total) * 100 : 0;
+      document.getElementById('twkBar').style.width = twkPercent + '%';
+      document.getElementById('twkCorrect').textContent = `${details.TWK?.correct || 0} dari ${details.TWK?.total || 0}`;
+      
+      // TIU bar
+      const tiuPercent = details.TIU?.total > 0 ? (details.TIU.correct / details.TIU.total) * 100 : 0;
+      document.getElementById('tiuBar').style.width = tiuPercent + '%';
+      document.getElementById('tiuCorrect').textContent = `${details.TIU?.correct || 0} dari ${details.TIU?.total || 0}`;
+    }
+    
+    function generateRecommendations(scores, details) {
+      const recommendations = [];
+      
+      // TKP recommendations
+      if (scores.TKP < 120) {
+        recommendations.push('🔸 <strong>TKP:</strong> Tingkatkan pemahaman tentang nilai-nilai integritas dan etika dalam pelayanan publik.');
+      } else if (scores.TKP >= 150) {
+        recommendations.push('🔸 <strong>TKP:</strong> Sangat baik! Pertahankan konsistensi dalam menerapkan nilai-nilai kepribadian.');
+      }
+      
+      // TWK recommendations
+      const twkAccuracy = details.TWK?.total > 0 ? (details.TWK.correct / details.TWK.total) * 100 : 0;
+      if (twkAccuracy < 60) {
+        recommendations.push('🔸 <strong>TWK:</strong> Perbanyak belajar tentang sejarah Indonesia, Pancasila, dan UUD 1945.');
+      } else if (twkAccuracy >= 80) {
+        recommendations.push('🔸 <strong>TWK:</strong> Pengetahuan kebangsaan Anda sangat baik!');
+      }
+      
+      // TIU recommendations
+      const tiuAccuracy = details.TIU?.total > 0 ? (details.TIU.correct / details.TIU.total) * 100 : 0;
+      if (tiuAccuracy < 60) {
+        recommendations.push('🔸 <strong>TIU:</strong> Latih lebih banyak soal logika, matematika, dan pemahaman bacaan.');
+      } else if (tiuAccuracy >= 80) {
+        recommendations.push('🔸 <strong>TIU:</strong> Kemampuan analitis Anda sudah sangat baik!');
+      }
+      
+      // Overall recommendations
+      if (scores.total < 300) {
+        recommendations.push('🔸 <strong>Saran Umum:</strong> Perbanyak latihan soal dan pelajari materi yang masih kurang.');
+      } else if (scores.total >= 400) {
+        recommendations.push('🔸 <strong>Selamat!</strong> Hasil Anda sangat memuaskan. Pertahankan performa ini.');
+      }
+      
+      document.getElementById('recommendations').innerHTML = recommendations.map(rec => 
+        `<div class="text-sm">${rec}</div>`
+      ).join('');
+    }
+    
+    function showNoResult() {
+      document.getElementById('inputForm').classList.add('hidden');
+      document.getElementById('resultDisplay').classList.add('hidden');
+      document.getElementById('noResult').classList.remove('hidden');
+    }
+    
+    function showAnother() {
+      document.getElementById('inputForm').classList.remove('hidden');
+      document.getElementById('resultDisplay').classList.add('hidden');
+      document.getElementById('noResult').classList.add('hidden');
+      document.getElementById('nameInput').value = '';
+      document.getElementById('emailInput').value = '';
+    }
+    
+    function printResult() {
+      window.print();
+    }
+    
+    function goToTest() {
+      window.location.href = '/';
+    }
+    
+    // Allow Enter key to trigger search
+    document.getElementById('nameInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkResult();
+    });
+    
+    document.getElementById('emailInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkResult();
+    });
+  </script>
+
+  <style>
+    @media print {
+      body { background: white !important; }
+      .no-print { display: none !important; }
+      .print-friendly { background: white !important; box-shadow: none !important; }
+    }
+  </style>
+</body>
+</html>
